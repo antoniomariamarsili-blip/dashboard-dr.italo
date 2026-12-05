@@ -60,6 +60,7 @@ footer{padding-top:15px;color:var(--muted);font-size:12px}
 @media print{body{background:#fff;font-size:11px}.shell{width:100%}.hero{padding:12px 0 32px}.hero h1{font-size:32px;margin:13px 0 8px}main{margin-top:-17px}.kpis,.card{break-inside:avoid}.grid{grid-template-columns:2fr 1fr}.plot{grid-template-rows:120px auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .view-switch{display:flex;gap:6px;align-items:center;margin:0 0 14px;padding:5px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:11px;background:var(--paper)}.view-switch input{position:absolute;width:1px;height:1px;opacity:0}.view-switch label{padding:7px 12px;border-radius:7px;color:var(--muted);font-size:13px;font-weight:650;cursor:pointer}.view-switch input:checked+label{color:#fff;background:var(--blue)}.view-switch input:focus-visible+label{outline:2px solid var(--blue);outline-offset:3px}#subscriptions-panel{display:none}main:has(#view-subscriptions:checked) #subscriptions-panel{display:block}main:has(#view-subscriptions:checked) #overview-panel{display:none}.subscription-totals{display:flex;gap:24px;flex-wrap:wrap;margin:15px 0}.subscription-totals div{display:grid;gap:3px}.subscription-totals dt{color:var(--muted);font-size:12px}.subscription-totals dd{margin:0;font-size:23px;font-weight:730}.source-link{color:var(--blue);font-size:12px}
 .plan-alternatives{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.plan-alternatives summary{cursor:pointer;font-weight:700;color:var(--blue)}.plan-alternatives p{margin-top:8px}
+.subscription-brand{display:inline-flex;align-items:center;gap:9px;color:var(--blue);text-decoration:none}.subscription-brand:hover{text-decoration:underline}.subscription-brand:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}.subscription-brand img{width:24px;height:24px;object-fit:contain;display:block;flex:none;padding:2px;background:#fff;border:1px solid var(--line);border-radius:5px}
 </style>
 </head>
 <body>
@@ -136,12 +137,12 @@ footer{padding-top:15px;color:var(--muted);font-size:12px}
       <table>
         <thead><tr><th scope="col">Ferramenta</th><th scope="col">Pagamento previsto</th><th scope="col">Custo em 12 meses</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Supabase</th><td>23,15 € por mês</td><td>277,75 €</td></tr>
-          <tr><th scope="row">Claude Code (Claude Pro)</th><td>18,52 € por mês</td><td>222,20 €</td></tr>
-          <tr><th scope="row">Codex (ChatGPT Plus)</th><td>18,52 € por mês</td><td>222,20 €</td></tr>
-          <tr><th scope="row">Lovable</th><td>23,15 € por mês</td><td>277,75 €</td></tr>
-          <tr><th scope="row">Gemini (Google AI Pro)</th><td>18,51 € por mês</td><td>222,09 €</td></tr>
-          <tr><th scope="row">n8n</th><td>240,00 € uma vez por ano</td><td>240,00 €</td></tr>
+          <tr><th scope="row"><a class="subscription-brand" href="https://supabase.com/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=supabase.com&amp;sz=64" alt="" width="24" height="24">Supabase</a></th><td>23,15 € por mês</td><td>277,75 €</td></tr>
+          <tr><th scope="row"><a class="subscription-brand" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" alt="" width="24" height="24">Claude Code (Claude Pro)</a></th><td>18,52 € por mês</td><td>222,20 €</td></tr>
+          <tr><th scope="row"><a class="subscription-brand" href="https://chatgpt.com/pricing/" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=chatgpt.com&amp;sz=64" alt="" width="24" height="24">Codex (ChatGPT Plus)</a></th><td>18,52 € por mês</td><td>222,20 €</td></tr>
+          <tr><th scope="row"><a class="subscription-brand" href="https://lovable.dev/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=lovable.dev&amp;sz=64" alt="" width="24" height="24">Lovable</a></th><td>23,15 € por mês</td><td>277,75 €</td></tr>
+          <tr><th scope="row"><a class="subscription-brand" href="https://one.google.com/about/google-ai-plans/" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=gemini.google.com&amp;sz=64" alt="" width="24" height="24">Gemini (Google AI Pro)</a></th><td>18,51 € por mês</td><td>222,09 €</td></tr>
+          <tr><th scope="row"><a class="subscription-brand" href="https://n8n.io/pricing/" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=n8n.io&amp;sz=64" alt="" width="24" height="24">n8n</a></th><td>240,00 € uma vez por ano</td><td>240,00 €</td></tr>
           <tr><th scope="row">Total</th><td></td><td>1.461,99 €</td></tr>
         </tbody>
       </table>
@@ -154,9 +155,9 @@ footer{padding-top:15px;color:var(--muted);font-size:12px}
         <table>
           <thead><tr><th scope="col">Ferramenta</th><th scope="col">12 pagamentos mensais</th><th scope="col">Um pagamento anual</th><th scope="col">Economia em 12 meses</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Claude Code</th><td>222,20 €</td><td>185,17 €</td><td>37,03 €</td></tr>
-            <tr><th scope="row">Lovable</th><td>277,75 €</td><td>233,31 €</td><td>44,44 €</td></tr>
-            <tr><th scope="row">Gemini</th><td>222,09 €</td><td>185,16 €</td><td>36,93 €</td></tr>
+            <tr><th scope="row"><a class="subscription-brand" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" alt="" width="24" height="24">Claude Code</a></th><td>222,20 €</td><td>185,17 €</td><td>37,03 €</td></tr>
+            <tr><th scope="row"><a class="subscription-brand" href="https://lovable.dev/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=lovable.dev&amp;sz=64" alt="" width="24" height="24">Lovable</a></th><td>277,75 €</td><td>233,31 €</td><td>44,44 €</td></tr>
+            <tr><th scope="row"><a class="subscription-brand" href="https://one.google.com/about/google-ai-plans/" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=gemini.google.com&amp;sz=64" alt="" width="24" height="24">Gemini</a></th><td>222,09 €</td><td>185,16 €</td><td>36,93 €</td></tr>
             <tr><th scope="row">Subtotal das três</th><td>722,04 €</td><td>603,64 €</td><td>118,40 €</td></tr>
           </tbody>
         </table>
