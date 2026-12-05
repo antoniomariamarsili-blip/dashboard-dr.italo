@@ -27,6 +27,7 @@
 .annual-columns{grid-row:1;grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));z-index:1}.annual-column{display:flex;gap:5px;align-items:flex-end;justify-content:center}.annual-column span{width:clamp(15px,3vw,34px);border-radius:4px 4px 0 0}
 .annual-labels{grid-row:2;grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}.annual-labels article{padding-top:8px}.annual-labels strong,.annual-labels small{display:block}.annual-labels small{font-size:10px;color:#b9c5d6;white-space:nowrap}.annual-labels strong{margin-bottom:5px}
 @media(max-width:600px){.monthly .chart-header{display:grid}.month-control{width:max-content}.chart-values div{padding:7px}.chart-values dt{font-size:10px;line-height:1.15}.annual-chart{grid-template-columns:35px 1fr}}
+.line-plot{background:#0d141f;border:1px solid #263346;border-radius:12px;margin-top:16px;cursor:crosshair}.line-plot svg{overflow:hidden}.chart-values .line-key{height:3px;width:15px;flex:none;border-radius:2px}.chart-values .line-key.dotted{background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px)}.plot-tooltip{position:absolute;z-index:2;pointer-events:none;top:14px;width:174px;padding:10px 12px;border:1px solid #364860;border-radius:9px;background:#141e2c;color:#f4f7fc;box-shadow:0 12px 25px #070d18aa;font-size:11px;font-variant-numeric:tabular-nums}.plot-tooltip strong{display:block;margin-bottom:5px;font-size:12px}.plot-tooltip div{display:flex;justify-content:space-between;gap:8px;line-height:1.75}.plot-tooltip span:first-child{color:#bac8dc}@media(pointer:coarse){.plot-tooltip{display:none}}
 </style></head>
 <body><main>
 <header class="top"><div><div class="brand"><div class="mark">M</div><div><div class="brandname">MindCore</div><div class="eyebrow">Plano financeiro · 36 meses</div></div></div><h1>Projeção financeira <span class="accent">2027–2029</span></h1><p class="lede">Projeção-base para sites e presença digital de restaurantes e pequenos comércios que ainda não têm site.</p></div><div style="display:grid;justify-items:end;gap:12px"><div class="date">JANEIRO 2027 — DEZEMBRO 2029</div><div class="pill">€20 POR CLIENTE · 3 NOVOS POR MÊS</div><div class="toolbar"><button onclick="window.print()">Imprimir / guardar PDF</button></div></div></header>
@@ -35,7 +36,7 @@
   <header class="chart-header"><div><h2 id="monthlyTitle">Evolução mensal</h2><p>Receita, despesas e resultado operacional em euros</p></div>
   <div class="month-control"><label for="chartMonth">Explorar mês</label><input id="chartMonth" type="range" min="0" max="35" value="35"><output id="chartDate" for="chartMonth"></output></div></header>
   <dl class="chart-values" id="chartValues"></dl>
-  <div class="chart-wrap"><svg id="chart" role="img" aria-label="Receita, despesas e resultado operacional de janeiro de 2027 a dezembro de 2029"></svg></div>
+  <div class="chart-wrap line-plot"><svg id="chart" role="img" aria-label="Receita, despesas e resultado operacional de janeiro de 2027 a dezembro de 2029"></svg><div class="plot-tooltip" id="plotTooltip" hidden aria-hidden="true"></div></div>
 </section>
 <section class="grid middle chart-pair">
   <article class="card chart-card annual"><header class="chart-header"><div><h2>Comparação anual</h2><p>Receita e resultado após IRC</p></div></header>
@@ -86,64 +87,92 @@ const slider = document.querySelector('#chartMonth');
 const chartDate = document.querySelector('#chartDate');
 const chartValues = document.querySelector('#chartValues');
 const chartSeries = [
-  {key:'revenue', label:'Receita', color:'#83b7ff'},
-  {key:'expense', label:'Despesas', color:'#a9b5c7', dash:'6 4'},
-  {key:'result', label:'Resultado operacional', color:'#e2edff'}
+  {key:'revenue', label:'Receita', short:'Receita', color:'#78b5ff', width:2.8},
+  {key:'expense', label:'Despesas', short:'Despesas', color:'#a4b2c6', width:1.7, dash:'2 4'},
+  {key:'result', label:'Resultado operacional', short:'Resultado', color:'#e2edff', width:2.1, dash:'8 4'}
 ];
-const inset = {left:52,right:14,top:18,bottom:43};
+const inset = {left:56,top:25,bottom:40};
 const axisNumber = new Intl.NumberFormat('pt-PT');
+const monthName = new Intl.DateTimeFormat('pt-PT', {month:'long',year:'numeric',timeZone:'UTC'});
+const plotTooltip = document.querySelector('#plotTooltip');
 let selected = 35;
+let plot;
+
+function chartDateAt(index) {
+  return new Date(Date.UTC(2027, index, 1));
+}
 
 function draw() {
-  const width = Math.max(180, chart.clientWidth);
-  const height = Math.max(180, chart.clientHeight);
+  const width = chart.clientWidth;
+  const height = chart.clientHeight;
+  if (width <= 100 || height <= 90) return;
+
   const bottom = height - inset.bottom;
-  const right = width - inset.right;
+  const directLabels = width >= 660;
+  const right = width - (directLabels ? 96 : 14);
   const x = index => inset.left + index / 35 * (right - inset.left);
-  const y = value => inset.top + (2500 - value) / 2700 * (bottom - inset.top);
-  const month = months[selected];
-  const ticks = width > 620 ? [0,3,6,9,12,15,18,21,24,27,30,33] : [0,6,12,18,24,30];
-  const axis = [0,500,1000,1500,2000,2500].map(value =>
-    `<line x1="${inset.left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="${value === 0 ? '#657792' : '#303947'}"/>
-    <text x="${inset.left - 7}" y="${y(value) + 4}" fill="#b9c5d6" text-anchor="end" font-size="10">${axisNumber.format(value)}</text>`
+  const y = value => inset.top + (2500 - value) / 2750 * (bottom - inset.top);
+  plot = {x,y,right,bottom,width};
+
+  const grid = [0,500,1000,1500,2000,2500].map(value =>
+    `<line x1="${inset.left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="${value === 0 ? '#657792' : '#263346'}"/>
+    <text x="${inset.left - 10}" y="${y(value) + 4}" fill="#b9c5d6" text-anchor="end" font-size="11">${axisNumber.format(value)}</text>`
   ).join('');
-  const monthOnly = new Intl.DateTimeFormat('pt-PT', {month:'short',timeZone:'UTC'});
-  const labels = ticks.map(index => {
-    const date = monthOnly.format(new Date(Date.UTC(2027, index, 1)));
-    return `<text x="${x(index)}" y="${bottom + 15}" fill="#b9c5d6" text-anchor="${index === 0 ? 'start' : 'middle'}" font-size="10">${date}</text>`;
+  const years = [0,12,24].map((index,year) => {
+    const start = index === 0 ? x(0) : x(index - .5);
+    const end = year === 2 ? right : x(index + 11.5);
+    return `<rect x="${start}" y="${inset.top}" width="${end - start}" height="${bottom - inset.top}" fill="${year === 1 ? '#ffffff' : '#000000'}" opacity=".025"/>
+      <line x1="${start}" x2="${start}" y1="${inset.top}" y2="${bottom}" stroke="#263346"/>
+      <text x="${(start + end) / 2}" y="${bottom + 24}" fill="#c6d3e5" text-anchor="middle" font-size="12" font-weight="650">${2027 + year}</text>`;
   }).join('');
-  const years = [0,12,24].map((index,year) =>
-    `<line x1="${x(index)}" x2="${x(index)}" y1="${inset.top}" y2="${bottom}" stroke="#293447" stroke-dasharray="2 4"/>
-    <text x="${x(index + 5.5)}" y="${height - 6}" fill="#b9c5d6" text-anchor="middle" font-size="11" font-weight="600">${2027 + year}</text>`
-  ).join('');
-  const area = months.map((item,index) => `${x(index)},${y(item.revenue)}`).join(' ');
-  const paths = chartSeries.map(({key,color,dash}) => {
+  const lines = chartSeries.map(({key,color,dash,width:weight,short}) => {
     const points = months.map((item,index) => `${x(index)},${y(item[key])}`).join(' ');
-    return `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="${dash ?? 'none'}"/>`;
+    const label = directLabels ? `<text x="${right + 10}" y="${y(end[key]) + 4}" fill="${color}" font-size="11" font-weight="650">${short}</text>` : '';
+    return `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${dash ?? 'none'}"/>${label}`;
   }).join('');
-  const markers = chartSeries.map(({key,color}) =>
-    `<circle cx="${x(selected)}" cy="${y(month[key])}" r="4" fill="${color}" stroke="#12161e" stroke-width="1.5"/>`
-  ).join('');
   chart.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  chart.innerHTML = `<defs><linearGradient id="revenueFill" x2="0" y2="1"><stop stop-color="#467bd0" stop-opacity=".38"/><stop offset="1" stop-color="#467bd0" stop-opacity=".03"/></linearGradient></defs>${axis}${years}${labels}<polygon points="${x(0)},${y(0)} ${area} ${x(35)},${y(0)}" fill="url(#revenueFill)"/><line x1="${x(selected)}" x2="${x(selected)}" y1="${inset.top}" y2="${bottom}" stroke="#657792" stroke-dasharray="3 4"/>${paths}${markers}`;
+  chart.innerHTML = `<text x="${inset.left - 10}" y="15" text-anchor="end" fill="#b9c5d6" font-size="11">€</text>${years}${grid}${lines}<g class="plot-selection"></g>`;
+  drawSelection();
+}
+
+function drawSelection() {
+  if (!plot) return;
+  const {x,y,bottom} = plot;
+  const month = months[selected];
+  const cursorX = x(selected);
+  const markers = chartSeries.map(({key,color}) =>
+    `<circle cx="${cursorX}" cy="${y(month[key])}" r="4.5" fill="#0d141f" stroke="${color}" stroke-width="2"/>`
+  ).join('');
+  chart.querySelector('.plot-selection').innerHTML = `<line x1="${cursorX}" x2="${cursorX}" y1="${inset.top}" y2="${bottom}" stroke="#8296b2" stroke-dasharray="3 4"/>${markers}`;
 }
 
 function selectMonth(index) {
   selected = index;
-  const label = dateLabel.format(new Date(Date.UTC(2027, index, 1)));
+  const label = monthName.format(chartDateAt(index));
   slider.value = index;
   slider.setAttribute('aria-valuetext', label);
   chartDate.textContent = label;
   chartValues.innerHTML = chartSeries.map(({key,label,color}) =>
-    `<div><dt><i class="swatch" aria-hidden="true" style="background:${color}"></i>${label}</dt><dd>${euro(months[index][key])}</dd></div>`
+    `<div><dt><i class="line-key ${key === 'revenue' ? '' : 'dotted'}" aria-hidden="true" style="color:${color};background-color:${key === 'revenue' ? color : 'transparent'}"></i>${label}</dt><dd>${euro(months[index][key])}</dd></div>`
   ).join('');
-  draw();
+  drawSelection();
 }
 
 function selectAtPointer(event) {
+  if (!plot) return;
   const bounds = chart.getBoundingClientRect();
-  const fraction = (event.clientX - bounds.left - inset.left) / (bounds.width - inset.left - inset.right);
-  selectMonth(Math.max(0, Math.min(35, Math.round(fraction * 35))));
+  const fraction = (event.clientX - bounds.left - inset.left) / (plot.right - inset.left);
+  const index = Math.max(0, Math.min(35, Math.round(fraction * 35)));
+  if (index !== selected) selectMonth(index);
+  if (event.pointerType !== 'mouse') return;
+
+  const cursorX = plot.x(index);
+  const left = cursorX > plot.width - 195 ? cursorX - 185 : cursorX + 12;
+  plotTooltip.style.left = `${Math.max(8,left)}px`;
+  plotTooltip.innerHTML = `<strong>${monthName.format(chartDateAt(index))}</strong>${chartSeries.map(({key,short}) =>
+    `<div><span>${short}</span><span>${euro(months[index][key])}</span></div>`
+  ).join('')}`;
+  plotTooltip.hidden = false;
 }
 
 slider.addEventListener('input', () => selectMonth(Number(slider.value)));
@@ -151,6 +180,8 @@ chart.addEventListener('pointermove', event => {
   if (event.pointerType === 'mouse') selectAtPointer(event);
 });
 chart.addEventListener('pointerdown', selectAtPointer);
+chart.addEventListener('pointerleave', () => { plotTooltip.hidden = true; });
 new ResizeObserver(draw).observe(chart);
 selectMonth(35);
+draw();
 </script></body></html>
