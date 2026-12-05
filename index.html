@@ -10,12 +10,15 @@
 @media(max-width:520px){.date{display:none}.pill{font-size:10px}.expense-list{grid-template-columns:1fr}.years{grid-template-columns:1fr}.chart-wrap{height:220px}.top h1{margin-top:20px}}
 @media print{body{background:#0a0c10!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:18px}.toolbar{display:none}.card{break-inside:avoid}}
 .table-wrap{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}th:first-child{text-align:left}thead th{color:var(--muted);font-size:12px}tbody th{font-weight:550}.tasks{padding-left:20px;columns:2;line-height:2}.tasks small{color:var(--muted);margin-left:8px}summary{cursor:pointer;font-weight:700}@media(max-width:520px){.tasks{columns:1}}
+.chart-wrap{height:clamp(210px,28vw,305px);touch-action:pan-y}.chart-wrap svg{display:block}.month-control{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--muted);font-size:12px}.month-control input{flex:1;min-width:45px;accent-color:#79b9f4}.month-control output{color:var(--text);min-width:62px;text-align:right}.chart-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}.chart-values div{padding:9px 8px;background:var(--panel2);border-radius:8px}.chart-values dt{color:var(--muted);font-size:11px}.chart-values dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.dashed{background:repeating-linear-gradient(90deg,var(--coral) 0 4px,transparent 4px 6px);width:15px;height:2px;vertical-align:middle;border-radius:0}.annual-chart{display:grid;gap:16px}.annual-group{display:grid;grid-template-columns:110px 1fr;gap:14px;padding-top:12px;border-top:1px solid var(--line)}.annual-group header small{display:block;color:var(--muted)}.annual-row{display:grid;grid-template-columns:118px minmax(0,1fr) 92px;align-items:center;gap:10px;font-size:12px;margin-bottom:7px}.annual-row strong{text-align:right;font-variant-numeric:tabular-nums}.annual-track{height:9px;background:var(--panel2);border-radius:6px;overflow:hidden}.annual-bar{height:100%;border-radius:6px}.annual-row span{color:var(--muted)}@media(max-width:520px){.annual-group{grid-template-columns:1fr;gap:6px}.annual-row{grid-template-columns:95px minmax(0,1fr) 76px;gap:7px;font-size:11px}.chart-values dd{font-size:12px}}
 </style></head>
 <body><main>
 <header class="top"><div><div class="brand"><div class="mark">G</div><div><div class="brandname">GOZITOS COMPANY</div><div class="eyebrow">Plano financeiro · 36 meses</div></div></div><h1>Projeção financeira <span class="accent">2027–2029</span></h1><p class="lede">Projeção-base para sites e presença digital de restaurantes e pequenos comércios que ainda não têm site.</p></div><div style="display:grid;justify-items:end;gap:12px"><div class="date">JANEIRO 2027 — DEZEMBRO 2029</div><div class="pill">€20 POR CLIENTE · 3 NOVOS POR MÊS</div><div class="toolbar"><button onclick="window.print()">Imprimir / guardar PDF</button></div></div></header>
 <section class="grid kpis" id="kpis"></section>
-<section class="grid middle"><article class="card"><h2 class="section-title">Receita, despesas e resultado mensal</h2><p class="section-sub">Valores mensais em euros · receita contratada desde o mês de entrada</p><div class="chart-wrap"><svg id="chart" role="img" aria-label="Gráfico de faturamento, despesas e resultado mensal"></svg></div><div class="legend"><span><i class="dot" style="background:var(--lime)"></i>Faturamento</span><span><i class="dot" style="background:var(--coral)"></i>Despesas</span><span><i class="dot" style="background:var(--blue)"></i>Resultado mensal</span></div><div class="grid years" id="years"></div></article>
+<section class="grid middle"><article class="card"><h2 class="section-title">Receita, despesas e resultado mensal</h2><p class="section-sub">Valores mensais em euros · receita contratada desde o mês de entrada</p><div class="chart-wrap"><svg id="chart" role="img" aria-label="Evolução de receita, despesas e resultado operacional em euros"></svg></div>
+<div class="month-control"><label for="chartMonth">Explorar mês</label><input id="chartMonth" type="range" min="0" max="35" value="35"><output id="chartDate" for="chartMonth"></output></div><dl class="chart-values" id="chartValues"></dl><div class="legend"><span><i class="dot" style="background:var(--lime)"></i>Faturamento</span><span><i class="dot dashed"></i>Despesas</span><span><i class="dot" style="background:var(--blue)"></i>Resultado mensal</span></div></article>
 <article class="card"><h2 class="section-title">Dezembro de 2029</h2><p class="section-sub">Fecho do cenário-base</p><div id="closing"></div><div class="funnel"><h3 class="section-title">Hipótese de aquisição</h3><p class="section-sub">Meta comercial ilustrativa, não dado observado</p><div class="funnel-row"><span>Contactos qualificados / mês</span><strong>100</strong></div><div class="track"><div class="fill" style="width:100%"></div></div><div class="funnel-row"><span>Novos clientes / mês</span><strong>3</strong></div><div class="track"><div class="fill" style="width:3%"></div></div><div class="funnel-row"><span>Conversão assumida</span><strong>3%</strong></div></div></article></section>
+<section class="card expenses"><h2 class="section-title">Comparação anual</h2><p class="section-sub">Receita e resultado após IRC na mesma escala em euros.</p><div class="annual-chart" id="annualChart"></div></section>
 <section class="card expenses"><h2 class="section-title">Assinaturas e despesas</h2><p class="section-sub">Valores em euros. A projeção usa cobrança mensal e n8n anual, distribuído pelos 12 meses.</p><div class="table-wrap"><table><thead><tr><th>Ferramenta</th><th>Mensal</th><th>12 meses no mensal</th><th>Plano anual</th></tr></thead><tbody id="expenseList"></tbody></table></div><div class="total-row"><span>Despesa mensal equivalente</span><strong id="expenseTotal"></strong></div></section>
 <section class="card expenses"><h2 class="section-title">Pendências da empresa</h2><ul class="tasks"><li>Concluir os wireframes <small>Em andamento</small></li><li>Definir as paletas</li><li>Montar a landing page</li><li>Contratar as assinaturas</li><li>Abrir a conta bancária</li><li>Formalizar a empresa</li><li>Escolher a versão final do logotipo</li></ul></section>
 <section class="card expenses"><details><summary>Projeção mês a mês</summary><div class="table-wrap"><table><thead><tr><th>Mês</th><th>Clientes</th><th>Receita</th><th>Ferramentas</th><th>Resultado antes de IRC</th></tr></thead><tbody id="monthlyRows"></tbody></table></div></details></section>
@@ -44,7 +47,80 @@ document.querySelector('#monthlyRows').innerHTML = months.map(month =>
   `<tr><th scope="row">${dateLabel.format(new Date(Date.UTC(2027, month.i, 1)))}</th><td>${month.clients}</td><td>${euro(month.revenue)}</td><td>${euro(month.expense)}</td><td>${euro(month.result)}</td></tr>`
 ).join('');
 document.querySelector('#closing').innerHTML=`<div class="funnel-row"><span>Clientes ativos</span><strong>${end.clients}</strong></div><div class="funnel-row"><span>Faturamento do mês · antes de IVA</span><strong style="color:var(--lime)">${euro(end.revenue)}</strong></div><div class="funnel-row"><span>Despesas de ferramentas</span><strong style="color:var(--coral)">− ${euro(cost)}</strong></div><div class="funnel-row"><span>Resultado operacional antes de IRC</span><strong>${euro(end.result)}</strong></div><div class="funnel-row"><span>Provisão IRC · 15%</span><strong style="color:var(--coral)">− ${euro(closingTax)}</strong></div><div class="funnel-row"><span>Resultado do mês após IRC</span><strong>${euro(closingNet)}</strong></div><div class="funnel-row" style="border-top:1px solid var(--line);padding-top:12px;margin-top:15px"><span><b>Acumulado após IRC · 36 meses</b></span></div><div style="font-size:30px;font-weight:800;color:var(--lime);letter-spacing:-.04em">${euro(netAccum)}</div><p class="section-sub">Receita ${euro(gross)} − ferramentas ${euro(expenses)} − IRC estimado ${euro(totalIRC)}</p><div class="funnel-row"><span>Reserva IVA indicativa · nov–dez*</span><strong style="color:var(--amber)">até ${euro(vatReserve)}</strong></div><p class="section-sub">*IVA separado do resultado; €20 assumidos sem IVA.</p>`;
-document.querySelector('#years').innerHTML=[0,1,2].map(y=>{const b=months[y*12+11],a=annual[y];return `<div class="yearbox"><strong>${2027+y}</strong><div class="big">${b.clients} clientes</div><small>Faturamento ${euro(a.revenue)} · IRC ${euro(a.tax)} · resultado após IRC ${euro(a.net)}</small></div>`}).join('');
-function draw(){const svg=document.querySelector('#chart'),W=Math.max(300,svg.clientWidth),H=245,L=42,R=10,T=10,B=28,iw=W-L-R,ih=H-T-B,max=Math.ceil(end.revenue/500)*500,min=-100,range=max-min;const x=i=>L+i/35*iw,y=v=>T+ih-((v-min)/range)*ih,fmt=v=>new Intl.NumberFormat('pt-PT',{notation:'compact',maximumFractionDigits:1}).format(v);let s='';for(let j=0;j<=4;j++){let v=min+range*j/4,yy=y(v);s+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="${Math.abs(v)<range/10?'#51637d':'#303947'}"/><text x="${L-7}" y="${yy+4}" fill="#a8b4c6" text-anchor="end" font-size="9">${fmt(v)}</text>`}const line=key=>months.map((m,i)=>`${i?'L':'M'}${x(i)},${y(m[key])}`).join(' ');s+=`<path d="${line('revenue')}" fill="none" stroke="#e4efff" stroke-width="2.5"/><path d="${line('expense')}" fill="none" stroke="#f1846c" stroke-width="2" stroke-dasharray="5 4"/><path d="${line('result')}" fill="none" stroke="#79b9f4" stroke-width="2"/>`;for(const [i,l] of [[0,'Jan 27'],[11,'Dez 27'],[23,'Dez 28'],[35,'Dez 29']])s+=`<text x="${x(i)}" y="${H-5}" fill="#a8b4c6" text-anchor="middle" font-size="9">${l}</text>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s}
-new ResizeObserver(draw).observe(document.querySelector('.chart-wrap'));draw();
+const annualMax = Math.max(...annual.map(year => year.revenue));
+const annualChart = document.querySelector('#annualChart');
+annualChart.innerHTML = annual.map((year, index) => {
+  const close = months[index * 12 + 11];
+  const bars = [['Receita',year.revenue,'var(--lime)'],['Após IRC',year.net,'var(--blue)']];
+  return `<article class="annual-group"><header><strong>${2027 + index}</strong><small>${close.clients} clientes</small><small>IRC ${euro(year.tax)}</small></header>
+    <div>${bars.map(([label,value,color]) => `<div class="annual-row"><span>${label}</span><div class="annual-track" aria-hidden="true"><div class="annual-bar" style="width:${100 * value / annualMax}%;background:${color}"></div></div><strong>${euro(value)}</strong></div>`).join('')}</div></article>`;
+}).join('');
+
+const chart = document.querySelector('#chart');
+const slider = document.querySelector('#chartMonth');
+const chartDate = document.querySelector('#chartDate');
+const chartValues = document.querySelector('#chartValues');
+const chartSeries = [
+  {key:'revenue', label:'Receita', color:'#e4efff'},
+  {key:'expense', label:'Despesas', color:'#f1846c', dash:'6 4'},
+  {key:'result', label:'Resultado operacional', color:'#79b9f4'}
+];
+const inset = {left:52,right:14,top:15,bottom:29};
+const axisNumber = new Intl.NumberFormat('pt-PT');
+let selected = 35;
+
+function draw() {
+  const width = Math.max(180, chart.clientWidth);
+  const height = Math.max(180, chart.clientHeight);
+  const bottom = height - inset.bottom;
+  const right = width - inset.right;
+  const x = index => inset.left + index / 35 * (right - inset.left);
+  const y = value => inset.top + (2500 - value) / 2700 * (bottom - inset.top);
+  const month = months[selected];
+  const ticks = width > 620 ? [0,5,11,17,23,29,35] : [0,11,23,35];
+  const axis = [0,500,1000,1500,2000,2500].map(value =>
+    `<line x1="${inset.left}" x2="${right}" y1="${y(value)}" y2="${y(value)}" stroke="${value === 0 ? '#657792' : '#303947'}"/>
+    <text x="${inset.left - 7}" y="${y(value) + 4}" fill="#b9c5d6" text-anchor="end" font-size="10">${axisNumber.format(value)}</text>`
+  ).join('');
+  const labels = ticks.map(index => {
+    const date = dateLabel.format(new Date(Date.UTC(2027, index, 1)));
+    const anchor = index === 0 ? 'start' : index === 35 ? 'end' : 'middle';
+    return `<text x="${x(index)}" y="${height - 7}" fill="#b9c5d6" text-anchor="${anchor}" font-size="10">${date}</text>`;
+  }).join('');
+  const paths = chartSeries.map(({key,color,dash}) => {
+    const points = months.map((item,index) => `${x(index)},${y(item[key])}`).join(' ');
+    return `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="${dash ?? 'none'}"/>`;
+  }).join('');
+  const markers = chartSeries.map(({key,color}) =>
+    `<circle cx="${x(selected)}" cy="${y(month[key])}" r="4" fill="${color}" stroke="#12161e" stroke-width="1.5"/>`
+  ).join('');
+  chart.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  chart.innerHTML = `${axis}${labels}<line x1="${x(selected)}" x2="${x(selected)}" y1="${inset.top}" y2="${bottom}" stroke="#657792" stroke-dasharray="3 4"/>${paths}${markers}`;
+}
+
+function selectMonth(index) {
+  selected = index;
+  const label = dateLabel.format(new Date(Date.UTC(2027, index, 1)));
+  slider.value = index;
+  slider.setAttribute('aria-valuetext', label);
+  chartDate.textContent = label;
+  chartValues.innerHTML = chartSeries.map(({key,label}) =>
+    `<div><dt>${label}</dt><dd>${euro(months[index][key])}</dd></div>`
+  ).join('');
+  draw();
+}
+
+function selectAtPointer(event) {
+  const bounds = chart.getBoundingClientRect();
+  const fraction = (event.clientX - bounds.left - inset.left) / (bounds.width - inset.left - inset.right);
+  selectMonth(Math.max(0, Math.min(35, Math.round(fraction * 35))));
+}
+
+slider.addEventListener('input', () => selectMonth(Number(slider.value)));
+chart.addEventListener('pointermove', event => {
+  if (event.pointerType === 'mouse') selectAtPointer(event);
+});
+chart.addEventListener('pointerdown', selectAtPointer);
+new ResizeObserver(draw).observe(chart);
+selectMonth(35);
 </script></body></html>
