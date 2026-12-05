@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111a2b">
+<title>MindCore | Dashboard para investidores</title>
+<style>
+:root{color-scheme:light;--ink:#17243a;--navy:#111a2b;--muted:#54637a;--page:#eef1f5;--line:#dbe2ec;--blue:#24538a;--soft:#829fbe;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{width:min(1140px,calc(100% - 48px));margin-inline:auto}
+.hero{background:var(--navy);color:#fff;padding:26px 0 84px}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #354258;padding-bottom:18px}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.04em}
+.period{font-size:13px;font-variant-numeric:tabular-nums;color:#ced8e7}
+h1{font-size:clamp(36px,6.6vw,76px);line-height:1;letter-spacing:-.07em;margin:38px 0 14px;max-width:740px}
+.hero p{margin:0;color:#ced8e7;max-width:570px}
+main{position:relative;margin-top:-49px;padding-bottom:36px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;overflow:hidden;background:var(--line);border:1px solid var(--line);border-radius:14px;margin:0 0 18px;box-shadow:0 8px 26px #14243a0d}
+.kpis div{background:var(--paper);padding:17px 19px}
+.kpis dt{font-size:12px;color:var(--muted)}
+.kpis dd{margin:5px 0 0;font-size:clamp(20px,3vw,34px);line-height:1.15;font-weight:730;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpis small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}
+.subtitle{margin:0;color:var(--muted);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:17px 0 12px;color:var(--muted);font-size:12px}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--blue)}
+.key.net{background:var(--soft)}
+.plot{display:grid;grid-template-columns:42px 1fr;grid-template-rows:180px auto;margin-top:16px}
+.axis,.gridlines{position:relative;grid-row:1}
+.axis span,.gridlines i{position:absolute;bottom:var(--y)}
+.axis span{right:7px;transform:translateY(50%);font-size:10px;color:var(--muted)}
+.gridlines{grid-column:2}
+.gridlines i{left:0;right:0;border-bottom:1px solid var(--line)}
+.bars,.labels{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.bars{grid-row:1;z-index:1}
+.bar-group{display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.bar{width:clamp(13px,3vw,39px);height:var(--h);background:var(--blue);border-radius:4px 4px 0 0}
+.bar.net{background:var(--soft)}
+.labels{grid-row:2;padding-top:8px;font-size:13px;font-weight:700}
+.assumptions{margin:15px 0 0}
+.assumptions div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.assumptions dt{font-size:13px;color:var(--muted)}
+.assumptions dd{margin:0;font-weight:700;white-space:nowrap}
+.aside-note{margin:14px 0 0;color:var(--muted);font-size:12px}
+.detail{margin-top:18px}
+.table-scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;margin-top:10px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child{text-align:left;padding-left:0}
+thead th{color:var(--muted)}
+tbody tr:last-child{background:#edf3fa;font-weight:700}
+tbody tr:last-child th{padding-left:8px}
+footer{padding-top:15px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.shell{width:calc(100% - 28px)}.card,.kpis div{padding:14px}.plot{grid-template-rows:145px auto}.kpis dt{min-height:36px}}
+@media print{body{background:#fff;font-size:11px}.shell{width:100%}.hero{padding:12px 0 32px}.hero h1{font-size:32px;margin:13px 0 8px}main{margin-top:-17px}.kpis,.card{break-inside:avoid}.grid{grid-template-columns:2fr 1fr}.plot{grid-template-rows:120px auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.view-switch{display:flex;gap:6px;align-items:center;margin:0 0 14px;padding:5px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:11px;background:var(--paper)}.view-switch input{position:absolute;width:1px;height:1px;opacity:0}.view-switch label{padding:7px 12px;border-radius:7px;color:var(--muted);font-size:13px;font-weight:650;cursor:pointer}.view-switch input:checked+label{color:#fff;background:var(--blue)}.view-switch input:focus-visible+label{outline:2px solid var(--blue);outline-offset:3px}#subscriptions-panel{display:none}main:has(#view-subscriptions:checked) #subscriptions-panel{display:block}main:has(#view-subscriptions:checked) #overview-panel{display:none}.subscription-totals{display:flex;gap:24px;flex-wrap:wrap;margin:15px 0}.subscription-totals div{display:grid;gap:3px}.subscription-totals dt{color:var(--muted);font-size:12px}.subscription-totals dd{margin:0;font-size:23px;font-weight:730}.source-link{color:var(--blue);font-size:12px}
+.plan-alternatives{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.plan-alternatives summary{cursor:pointer;font-weight:700;color:var(--blue)}.plan-alternatives p{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <div class="mast"><span class="brand">MindCore</span><span class="period">Projeção 2027–2029</span></div>
+    <h1>Visão do investidor</h1>
+    <p>Sites por assinatura para restaurantes e pequenos comércios. Cenário-base para a operação em Portugal.</p>
+  </div>
+</header>
+<main class="shell">
+  <div class="view-switch" role="group" aria-label="Seções do dashboard">
+    <input type="radio" name="view" id="view-overview" aria-controls="overview-panel" checked><label for="view-overview">Visão geral</label>
+    <input type="radio" name="view" id="view-subscriptions" aria-controls="subscriptions-panel"><label for="view-subscriptions">Assinaturas</label>
+  </div>
+  <div id="overview-panel">
+  <dl class="kpis" aria-label="Indicadores projetados">
+    <div><dt>Receita acumulada</dt><dd>39.960 €</dd><small>2027–2029 · Antes de IVA</small></div>
+    <div><dt>Resultado após IRC</dt><dd>30.237,93 €</dd><small>Acumulado em 36 meses</small></div>
+    <div><dt>Clientes ativos</dt><dd>108</dd><small>Dezembro de 2029</small></div>
+    <div><dt>Receita mensal</dt><dd>2.160 €</dd><small>Dezembro de 2029</small></div>
+  </dl>
+  <div class="grid">
+    <section class="card" aria-labelledby="annual">
+      <h2 id="annual">Desempenho anual</h2>
+      <p class="subtitle">Receita e resultado após IRC estimado, em euros.</p>
+      <div class="legend" aria-hidden="true"><span><i class="key"></i>Receita</span><span><i class="key net"></i>Resultado após IRC</span></div>
+      <div class="plot" role="img" aria-label="A receita anual cresce de 4.680 euros em 2027 para 21.960 euros em 2029. Os valores exatos estão na tabela anual.">
+        <div class="axis" aria-hidden="true"><span style="--y:0%">0</span><span style="--y:25%">6 mil</span><span style="--y:50%">12 mil</span><span style="--y:75%">18 mil</span><span style="--y:100%">24 mil</span></div>
+        <div class="gridlines" aria-hidden="true"><i style="--y:0%"></i><i style="--y:25%"></i><i style="--y:50%"></i><i style="--y:75%"></i><i style="--y:100%"></i></div>
+        <div class="bars" aria-hidden="true">
+          <div class="bar-group"><div class="bar" style="--h:19.5%"></div><div class="bar net" style="--h:11.397125%"></div></div>
+          <div class="bar-group"><div class="bar" style="--h:55.5%"></div><div class="bar net" style="--h:41.997125%"></div></div>
+          <div class="bar-group"><div class="bar" style="--h:91.5%"></div><div class="bar net" style="--h:72.597125%"></div></div>
+        </div>
+        <div class="labels" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span></div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="premissas">
+      <h2 id="premissas">Premissas do cenário</h2>
+      <dl class="assumptions">
+        <div><dt>Mensalidade por cliente</dt><dd>20 €</dd></div>
+        <div><dt>Novos clientes por mês</dt><dd>3</dd></div>
+        <div><dt>Cancelamentos mensais</dt><dd>0%</dd></div>
+        <div><dt>IRC estimado</dt><dd>15%</dd></div>
+        <div><dt>Aporte pretendido</dt><dd>A definir</dd></div>
+      </dl>
+      <p class="aside-note">Domínios, tráfego pago e demais despesas por orçar podem reduzir o resultado projetado. O IVA a entregar fica fora deste cálculo.</p>
+    </section>
+  </div>
+  <section class="card detail" aria-labelledby="detalhe">
+    <h2 id="detalhe">Projeção financeira por ano</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de projeção financeira">
+      <table>
+        <thead><tr><th scope="col">Indicador</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Receita antes de IVA</th><td>4.680,00 €</td><td>13.320,00 €</td><td>21.960,00 €</td><td>39.960,00 €</td></tr>
+          <tr><th scope="row">Despesas operacionais</th><td>1.461,99 €</td><td>1.461,99 €</td><td>1.461,99 €</td><td>4.385,97 €</td></tr>
+          <tr><th scope="row">IRC estimado</th><td>482,70 €</td><td>1.778,70 €</td><td>3.074,70 €</td><td>5.336,10 €</td></tr>
+          <tr><th scope="row">Resultado após IRC</th><td>2.735,31 €</td><td>10.079,31 €</td><td>17.423,31 €</td><td>30.237,93 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+  <section class="card" id="subscriptions-panel" aria-labelledby="subscription-heading">
+    <h2 id="subscription-heading">Assinaturas em euros</h2>
+    <p class="subtitle">O orçamento considera cinco assinaturas mensais e uma anual. Veja quanto se paga em cada cobrança e quanto cada ferramenta representa no orçamento de 12 meses.</p>
+    <dl class="subscription-totals">
+      <div><dt>Orçamento de 12 meses</dt><dd>1.461,99 €</dd></div>
+      <div><dt>Média mensal para planejamento</dt><dd>121,83 €</dd></div>
+    </dl>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Assinaturas incluídas no orçamento">
+      <table>
+        <thead><tr><th scope="col">Ferramenta</th><th scope="col">Pagamento previsto</th><th scope="col">Custo em 12 meses</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Supabase</th><td>23,15 € por mês</td><td>277,75 €</td></tr>
+          <tr><th scope="row">Claude Code (Claude Pro)</th><td>18,52 € por mês</td><td>222,20 €</td></tr>
+          <tr><th scope="row">Codex (ChatGPT Plus)</th><td>18,52 € por mês</td><td>222,20 €</td></tr>
+          <tr><th scope="row">Lovable</th><td>23,15 € por mês</td><td>277,75 €</td></tr>
+          <tr><th scope="row">Gemini (Google AI Pro)</th><td>18,51 € por mês</td><td>222,09 €</td></tr>
+          <tr><th scope="row">n8n</th><td>240,00 € uma vez por ano</td><td>240,00 €</td></tr>
+          <tr><th scope="row">Total</th><td></td><td>1.461,99 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="aside-note">A média de 121,83 € divide o orçamento anual por 12 e já inclui o n8n. Os custos de 12 meses usam a conversão da planilha antes de arredondar os preços mensais. Domínios e tráfego pago estão por orçar.</p>
+    <details class="plan-alternatives">
+      <summary>Comparar com pagamento anual</summary>
+      <p class="subtitle">A planilha traz três opções anuais para ferramentas hoje orçadas com cobrança mensal. Se as três forem contratadas por ano, o orçamento fica em 1.343,59 €.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Comparação de opções de pagamento anual">
+        <table>
+          <thead><tr><th scope="col">Ferramenta</th><th scope="col">12 pagamentos mensais</th><th scope="col">Um pagamento anual</th><th scope="col">Economia em 12 meses</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td>222,20 €</td><td>185,17 €</td><td>37,03 €</td></tr>
+            <tr><th scope="row">Lovable</th><td>277,75 €</td><td>233,31 €</td><td>44,44 €</td></tr>
+            <tr><th scope="row">Gemini</th><td>222,09 €</td><td>185,16 €</td><td>36,93 €</td></tr>
+            <tr><th scope="row">Subtotal das três</th><td>722,04 €</td><td>603,64 €</td><td>118,40 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="aside-note">Fonte dos preços: planilha de referência da MindCore, aba Preços em EUR.</p>
+  </section>
+  <footer>Fonte: projeção financeira da MindCore, cenário-base 2027–2029.</footer>
+</main>
+</body>
+</html>
