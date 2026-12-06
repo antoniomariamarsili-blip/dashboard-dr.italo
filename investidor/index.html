@@ -72,6 +72,7 @@ h3{font-size:16px;letter-spacing:-.02em;margin:28px 0 8px}
 .plan-alternatives p,.plan-alternatives li{font-size:13px;color:var(--muted);line-height:1.7}.plan-alternatives li{margin:8px 0}
 @media(max-width:760px){.workflow{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:430px){.mast{align-items:flex-start}.period{font-size:11px}.workflow{grid-template-columns:1fr}.subscription-totals{gap:16px}}
+.simple-costs tbody tr:last-child{background:transparent;font-weight:400}.simple-costs tbody tr:last-child th{padding-left:0}.simple-costs td:last-child{white-space:normal;min-width:110px}.simple-costs th:first-child{min-width:180px}
 </style>
 </head>
 <body>
@@ -119,7 +120,7 @@ h3{font-size:16px;letter-spacing:-.02em;margin:28px 0 8px}
         <div><dt>IRC — hipótese mantida</dt><dd>15%</dd></div>
         <div><dt>Aporte pretendido</dt><dd>A definir</dd></div>
       </dl>
-      <p class="aside-note">20 €/cliente/mês antes de IVA; três entradas no início de cada mês, desde janeiro de 2027, sem cancelamentos. Custos incluem consumo estimado e reservas. IRC de 15% é apenas a hipótese do cenário original, não uma taxa fiscal confirmada para 2027–2029. IVA separado; salários, contabilidade, aquisição paga e implementação ainda por orçar.</p>
+      <p class="aside-note">Valores sem IVA. IRC de 15% usado apenas como hipótese.</p>
     </section>
   </div>
   <section class="card detail" aria-labelledby="detalhe">
@@ -128,17 +129,17 @@ h3{font-size:16px;letter-spacing:-.02em;margin:28px 0 8px}
       <table>
         <thead><tr><th scope="col">Indicador</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th><th scope="col">Total</th></tr></thead>
 <tbody><tr><th scope="row">Receita antes de IVA</th><td>4.680,00 €</td><td>13.320,00 €</td><td>21.960,00 €</td><td>39.960,00 €</td></tr>
-<tr><th scope="row">Custos fixos de infraestrutura</th><td>435,68 €</td><td>435,68 €</td><td>639,68 €</td><td>1.511,04 €</td></tr>
-<tr><th scope="row">Reservas: domínio e backups</th><td>80,00 €</td><td>80,00 €</td><td>80,00 €</td><td>240,00 €</td></tr>
-<tr><th scope="row">Consumo estimado: APIs e manutenção</th><td>1.035,00 €</td><td>1.251,00 €</td><td>1.467,00 €</td><td>3.753,00 €</td></tr>
+
+
+
 <tr><th scope="row">Despesas operacionais totais</th><td>1.550,68 €</td><td>1.766,68 €</td><td>2.186,68 €</td><td>5.504,04 €</td></tr>
 <tr><th scope="row">IRC — hipótese de 15%</th><td>469,40 €</td><td>1.733,00 €</td><td>2.966,00 €</td><td>5.168,40 €</td></tr>
-<tr><th scope="row">Margem após IRC (simulada)</th><td>56,8%</td><td>73,7%</td><td>76,5%</td><td>73,3%</td></tr><tr><th scope="row">Resultado após IRC</th><td>2.659,92 €</td><td>9.820,32 €</td><td>16.807,32 €</td><td>29.287,56 €</td></tr></tbody>
+<tr><th scope="row">Resultado após IRC</th><td>2.659,92 €</td><td>9.820,32 €</td><td>16.807,32 €</td><td>29.287,56 €</td></tr></tbody>
       </table>
     </div>
   </section>
-<p class="aside-note">Método: receita = soma dos clientes ativos de cada mês × 20 €. São 234, 666 e 1.098 clientes-mês. Despesa = fixos + reservas + consumo; IRC = 15% do resultado positivo; margem = resultado após IRC ÷ receita. Arredondamento a cêntimos por ano. Valores nominais, câmbio constante e sem inflação.</p>
-<details class="plan-alternatives card detail"><summary>Consumo, incertezas e sensibilidade da projeção</summary>
+
+<details class="plan-alternatives card detail"><summary>Hipóteses do cálculo</summary>
 <p>Hipóteses propostas, ainda sem medições: 30 comércios analisados e demonstrações por mês para obter 3 clientes (conversão de 10%). Reserva por demonstração: Codex 0,20 € + GPT 0,30 € + Claude Code 2,00 € + Gemini 0,05 € = 2,55 €. Total de aquisição por APIs: 76,50 €/mês. Manutenção: mais 0,50 € por cliente ativo/mês, para APIs e eventuais excedentes de alojamento.</p>
 <p>Os valores por demonstração são estimativas de orçamento, não tarifas dos fornecedores nem limites já configurados. Incluem tentativas e revisões dentro dessa hipótese; pesquisa, imagens e repetição de tarefas podem ultrapassá-la. Os modelos e volumes de tokens ainda precisam de um teste real.</p>
 <p>Com o dobro do consumo estimado, o resultado acumulado após a mesma hipótese fiscal cai para <strong>26.097,51 €</strong>. Se a conversão cair, as despesas de prospecção por cliente aumentam. A VPS e o plano Vercel não garantem capacidade para 108 clientes sem validação.</p>
@@ -146,30 +147,19 @@ h3{font-size:16px;letter-spacing:-.02em;margin:28px 0 8px}
 <p>Salários, horas de implementação do Runner, suporte humano, contabilidade, comissões de pagamento, publicidade e impostos além da hipótese de IRC não estão orçados. O resultado apresentado é parcial e não corresponde a lucro líquido contabilístico ou fluxo de caixa.</p></details>
 
   <section class="card detail" aria-labelledby="architecture">
-    <h2 id="architecture">Mainbrain V4.0</h2>
-    <p class="subtitle">Arquitetura planeada · integrações e capacidade ainda não homologadas.</p>
-    <ol class="workflow">
-      <li><strong>Codex</strong><span>Prospecção e análise dos comércios</span></li>
-      <li><strong>GPT API</strong><span>Direção de arte e briefing</span></li>
-      <li><strong>Claude Code</strong><span>Desenvolvimento personalizado</span></li>
-      <li><strong>GPT + Playwright</strong><span>Avaliação, testes e correções</span></li>
-      <li><strong>GitHub → Vercel Pro</strong><span>Código e publicação dos sites</span></li>
-      <li><strong>Gemini API → Gmail</strong><span>Preparação de propostas; envio sujeito às regras aplicáveis</span></li>
-    </ol>
-    <p class="aside-note"><strong>Hostinger VPS KVM 4:</strong> Docker Engine executa n8n Community, PostgreSQL e Agent Runner próprio. O n8n coordena o fluxo; o Runner aciona Codex, Claude Code e testes. PostgreSQL substitui Supabase e guarda os resultados. Backups externos ficam fora da VPS. Esta página é uma projeção financeira, não um painel ligado a serviços em produção.</p>
-  </section>
+<h2 id="architecture">Mainbrain V4.0</h2>
+<p class="subtitle">Codex pesquisa · GPT orienta e avalia · Claude Code desenvolve · Playwright testa · Gemini prepara propostas.</p>
+<p class="aside-note">n8n coordena na VPS, com Docker, PostgreSQL e Agent Runner. GitHub guarda o código, Vercel publica e Gmail comunica. Arquitetura planeada.</p>
+</section>
   </div>
   <section class="card" id="subscriptions-panel" aria-labelledby="subscription-heading">
-    <h2 id="subscription-heading">Assinaturas e consumo em euros</h2>
-    <p class="subtitle">Preços públicos consultados em 06/12/2026 · valores sem IVA · nenhuma contratação realizada.</p>
-    <dl class="subscription-totals">
-      <div><dt>Fixos · 12 meses iniciais</dt><dd>435,68 €</dd></div>
-      <div><dt>Reservas de domínio e backups</dt><dd>80,00 €/ano</dd></div>
-      <div><dt>Consumo estimado · 2027</dt><dd>1.035,00 €</dd></div>
-      <div><dt>Total planeado · 2027</dt><dd>1.550,68 €</dd></div>
-    </dl>
-    <p class="aside-note">Média do primeiro ano: <strong>129,22 €/mês</strong>. É uma média de planeamento, não uma fatura mensal. Fixos confirmados em tabela pública não significam serviços contratados.</p>
-    <h3>Custos fixos propostos</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Custos fixos propostos"><table class="cost-table"><thead><tr><th scope="col">Serviço e função</th><th scope="col">Categoria</th><th scope="col">Preço / hipótese sem IVA</th><th scope="col">2027</th></tr></thead><tbody><tr><th scope="row"><a class="subscription-brand" href="https://www.hostinger.com/pt/alojamento-vps" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=www.hostinger.com&amp;sz=64" alt="" width="24" height="24">Hostinger VPS KVM 4</a><small>263,76 € antecipados / 24 meses; renovação 671,76 € / 24 meses (27,99 €/mês). 4 vCPU, 16 GB RAM, 200 GB NVMe.</small></th><td>Fixo · proposta</td><td>10,99 €/mês equivalente</td><td>131,88 €</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://vercel.com/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=vercel.com&amp;sz=64" alt="" width="24" height="24">Vercel Pro</a><small>Hipótese: uma equipa e um assento pago. US$ 20 de crédito de uso incluído, não somados novamente. Excedentes e assentos adicionais à parte.</small></th><td>Fixo + excedentes</td><td>US$ 20/mês ≈ 18,52 €</td><td>222,20 €</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://workspace.google.com/pricing?hl=pt-PT" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=workspace.google.com&amp;sz=64" alt="" width="24" height="24">Gmail empresarial · Workspace Starter</a><small>Um utilizador, compromisso anual. Sem desconto inicial no cenário. Aliases não representam novas caixas de utilizador. API Gemini cobrada separadamente.</small></th><td>Fixo</td><td>6,80 €/utilizador/mês</td><td>81,60 €</td></tr></tbody></table></div>
+<h2 id="subscription-heading">Custos da operação</h2>
+<p class="subtitle">Estimativa para 2027 · sem IVA</p>
+<dl class="subscription-totals"><div><dt>Média mensal</dt><dd>129,22 €</dd></div><div><dt>Total anual</dt><dd>1.550,68 €</dd></div></dl>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Resumo dos custos"><table class="simple-costs"><thead><tr><th>Serviço</th><th>Por mês</th><th>Tipo</th></tr></thead><tbody><tr><th scope="row"><a class="subscription-brand" href="https://www.hostinger.com/pt/alojamento-vps" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=hostinger.com&amp;sz=64" alt="" width="24" height="24">Hostinger KVM 4</a></th><td>10,99 €</td><td>Fixo · 24 meses antecipados</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://vercel.com/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=vercel.com&amp;sz=64" alt="" width="24" height="24">Vercel Pro</a></th><td>18,52 €</td><td>Fixo + excedentes</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://workspace.google.com/pricing?hl=pt-PT" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=workspace.google.com&amp;sz=64" alt="" width="24" height="24">Gmail empresarial</a></th><td>6,80 €</td><td>Fixo · 1 utilizador</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=64" alt="" width="24" height="24">Codex + GPT API</a></th><td>15,00 €</td><td>Consumo estimado</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" alt="" width="24" height="24">Claude Code</a></th><td>60,00 €</td><td>Consumo estimado</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=gemini.google.com&amp;sz=64" alt="" width="24" height="24">Gemini API</a></th><td>1,50 €</td><td>Consumo estimado</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://www.backblaze.com/cloud-storage/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=backblaze.com&amp;sz=64" alt="" width="24" height="24">Backups externos</a></th><td>5,00 €</td><td>Reserva</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://vercel.com/domains/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=vercel.com&amp;sz=64" alt="" width="24" height="24">Domínio</a></th><td>1,67 €</td><td>Reserva · 20 €/ano</td></tr><tr><th scope="row">Manutenção</th><td>9,75 €</td><td>Média estimada de 2027</td></tr></tbody></table></div>
+<p class="aside-note">n8n Community, PostgreSQL, Docker Engine e Playwright: sem licença adicional. GitHub Free: 0 €. Agent Runner: desenvolvimento próprio por orçar.</p>
+<p class="aside-note">VPS: 263,76 € por 24 meses; renovação a 27,99 €/mês. Lovable, Supabase e assinaturas pessoais fora do orçamento.</p>
+<details class="plan-alternatives"><summary>Detalhes e fontes dos preços</summary>    <h3>Custos fixos propostos</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Custos fixos propostos"><table class="cost-table"><thead><tr><th scope="col">Serviço e função</th><th scope="col">Categoria</th><th scope="col">Preço / hipótese sem IVA</th><th scope="col">2027</th></tr></thead><tbody><tr><th scope="row"><a class="subscription-brand" href="https://www.hostinger.com/pt/alojamento-vps" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=www.hostinger.com&amp;sz=64" alt="" width="24" height="24">Hostinger VPS KVM 4</a><small>263,76 € antecipados / 24 meses; renovação 671,76 € / 24 meses (27,99 €/mês). 4 vCPU, 16 GB RAM, 200 GB NVMe.</small></th><td>Fixo · proposta</td><td>10,99 €/mês equivalente</td><td>131,88 €</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://vercel.com/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=vercel.com&amp;sz=64" alt="" width="24" height="24">Vercel Pro</a><small>Hipótese: uma equipa e um assento pago. US$ 20 de crédito de uso incluído, não somados novamente. Excedentes e assentos adicionais à parte.</small></th><td>Fixo + excedentes</td><td>US$ 20/mês ≈ 18,52 €</td><td>222,20 €</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://workspace.google.com/pricing?hl=pt-PT" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=workspace.google.com&amp;sz=64" alt="" width="24" height="24">Gmail empresarial · Workspace Starter</a><small>Um utilizador, compromisso anual. Sem desconto inicial no cenário. Aliases não representam novas caixas de utilizador. API Gemini cobrada separadamente.</small></th><td>Fixo</td><td>6,80 €/utilizador/mês</td><td>81,60 €</td></tr></tbody></table></div>
     <h3>APIs e excedentes por consumo</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Consumo estimado em 2027"><table class="cost-table"><thead><tr><th scope="col">Serviço e função</th><th scope="col">Categoria</th><th scope="col">Preço / hipótese sem IVA</th><th scope="col">2027</th></tr></thead><tbody><tr><th scope="row"><a class="subscription-brand" href="https://developers.openai.com/codex/pricing/" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=64" alt="" width="24" height="24">Codex · prospecção</a><small>Consumo via API no cenário; estimativa, não assinatura. Separado das chamadas GPT de direção de arte.</small></th><td>Variável · estimado</td><td>0,20 €/demonstração</td><td>72,00 €</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=64" alt="" width="24" height="24">GPT API · arte e qualidade</a><small>Consumo via API; estimativa. Uma única rubrica para briefing e avaliação.</small></th><td>Variável · estimado</td><td>0,30 €/demonstração</td><td>108,00 €</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" alt="" width="24" height="24">Claude Code · desenvolvimento</a><small>Autenticação API no cenário; estimativa. Claude Pro/Max pessoal não somado.</small></th><td>Variável · estimado</td><td>2,00 €/demonstração</td><td>720,00 €</td></tr><tr><th scope="row"><a class="subscription-brand" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=gemini.google.com&amp;sz=64" alt="" width="24" height="24">Gemini API · propostas</a><small>Consumo API; estimativa. Google AI Pro pessoal não incluído.</small></th><td>Variável · estimado</td><td>0,05 €/demonstração</td><td>18,00 €</td></tr><tr><th scope="row">Manutenção e excedentes<small>Reserva conjunta para APIs e Vercel, contabilizada uma vez.</small></th><td>Variável · estimado</td><td>0,50 €/cliente ativo/mês</td><td>117,00 €</td></tr></tbody></table></div>
     <p class="aside-note">30 demonstrações/mês; 234 clientes-mês em 2027. As reservas por tarefa não são tarifas oficiais. No cenário usa-se faturação API para os agentes: não se somam ChatGPT Plus, Claude Pro/Max ou Google AI Pro. Caso se escolha autenticação por assinatura, substituir apenas o consumo coberto, confirmar limites e manter separadas as APIs faturadas.</p>
     <details class="plan-alternatives"><summary>Tarifas oficiais de referência das APIs</summary>
@@ -192,8 +182,9 @@ h3{font-size:16px;letter-spacing:-.02em;margin:28px 0 8px}
     <p><strong>Câmbio:</strong> <a class="source-link" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html" target="_blank" rel="noopener noreferrer">BCE, 04/12/2026</a>: 1 EUR = 1,0801 USD (último dia útil anterior à consulta de 06/12/2026). Conversão: EUR = USD ÷ 1,0801. Valores anuais calculados antes de arredondar; comissões cambiais e impostos não incluídos.</p>
     <p><strong>Gmail:</strong> 6,80 €/utilizador/mês com compromisso anual, sem usar promoção. A página apresenta uma campanha com datas posteriores à consulta; esse desconto foi excluído. Nome de domínio, elegibilidade a ofertas e contratação continuam por confirmar.</p>
     </details>
-  </section>
-  <footer>Marsili Studio · Mainbrain V4.0 · Projeção 2027–2029 revista em 06/12/2026. Fontes oficiais e hipóteses na aba Assinaturas.</footer>
+</details>
+</section>
+  <footer>Marsili Studio · Atualizado em 06/12/2026</footer>
 </main>
 </body>
 </html>
